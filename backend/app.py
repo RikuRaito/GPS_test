@@ -5,6 +5,8 @@ import math
 
 app = Flask(__name__)
 
+users = {}
+
 class User:
     def __init__(self, user_id,):
         self.user_id = user_id
@@ -50,6 +52,18 @@ def check_proximity(users, threshold=10):
 def location():
     data = request.get_json()
     print(f"[{datetime.datetime.now()}], [userID: {data['userID']}] Lat: {data['latitude']} Lon: {data['longitude']}")
+    user_id = data.get('userID')
+    latitude = data.get('latitude')
+    longitude = data.get('longitude')
+
+    if user_id not in users:
+        users[user_id] = User(user_id)
+
+    users[user_id].add_location(latitude, longitude)
+
+    if check_proximity(users):
+        print("Success: Users are within the threshold")
+
     return {"status": "OK"}, 200
 
 if __name__ == "__main__":

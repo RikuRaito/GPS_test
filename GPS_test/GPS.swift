@@ -13,7 +13,7 @@ class LocationManager: NSObject, ObservableObject, CLLocationManagerDelegate {
     
     @Published var latitude: Double=0.0
     @Published var longitude: Double=0.0
-    @Published var userId: String = "112"
+    @Published var userId: String = "2"
     
     override init() {
         super.init()
